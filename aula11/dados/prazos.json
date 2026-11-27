@@ -1,0 +1,48 @@
+{
+  "fonte": "Tabela de prazos da Gerência de Protocolo e Arquivo (documento hipotético, elaborado para fins didáticos)",
+  "tipos": {
+    "acesso_informacao": {
+      "descricao": "Pedido de acesso à informação",
+      "dias": 20,
+      "contagem": "corridos",
+      "fundamento": "Lei nº 12.527/2011, art. 11, § 1º (prorrogável por mais 10 dias, mediante justificativa, conforme o § 2º)"
+    },
+    "requerimento_funcional": {
+      "descricao": "Requerimento de servidor (licenças, jornada, averbações)",
+      "dias": 15,
+      "contagem": "uteis",
+      "fundamento": "Tabela interna do órgão (hipotética)"
+    },
+    "certidao": {
+      "descricao": "Emissão de certidão funcional",
+      "dias": 10,
+      "contagem": "uteis",
+      "fundamento": "Tabela interna do órgão (hipotética)"
+    },
+    "oficio_externo": {
+      "descricao": "Ofício de outro órgão ou Poder",
+      "dias": 10,
+      "contagem": "uteis",
+      "fundamento": "Tabela interna do órgão (hipotética), salvo prazo diverso fixado no próprio ofício"
+    },
+    "recurso_administrativo": {
+      "descricao": "Recurso contra decisão administrativa",
+      "dias": 10,
+      "contagem": "uteis",
+      "fundamento": "Tabela interna do órgão (hipotética)"
+    }
+  },
+  "regras": [
+    "A contagem começa no dia seguinte ao da entrada.",
+    "O prazo que termina em dia sem expediente prorroga-se para o primeiro dia útil seguinte.",
+    "O protocolo que aguarda documentação do interessado tem a contagem suspensa."
+  ],
+  "dias_sem_expediente": [
+    "2026-09-07",
+    "2026-10-12",
+    "2026-10-28",
+    "2026-11-02",
+    "2026-11-20",
+    "2026-12-25"
+  ]
+}
