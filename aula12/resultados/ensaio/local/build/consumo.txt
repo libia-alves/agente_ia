@@ -1,0 +1,3 @@
+sessão                           agente             modelo                  entrada cache lido cache escrito   saída  contexto        US$
+ses_de5c00967ffer6TxQ3SNJFd3ha   build              local/qwen3.5-2b          12741      59242            0    2438     11839   0.000000
+total                                                                         12741      59242            0    2438             0.000000

@@ -1,0 +1,6 @@
+# Feriados que suspendem a contagem em dias úteis (um por linha, AAAA-MM-DD)
+2026-10-12  Nossa Senhora Aparecida
+2026-11-02  Finados
+2026-11-15  Proclamação da República
+2026-11-20  Dia Nacional de Zumbi e da Consciência Negra
+2026-12-25  Natal

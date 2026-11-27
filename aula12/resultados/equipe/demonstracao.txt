@@ -1,0 +1,15 @@
+Execução registrada no OpenCode
+✓ Prazos conferidos com conferente-prazos
+✓ Minutas redigidas com redator-oficios
+✓ Minutas revisadas com revisor-lgpd
+✓ Minutas redigidas com redator-oficios
+✓ Minutas revisadas com revisor-lgpd
+
+Protocolo       Vencimento   Situação
+PED-2026-0141   13/10/2026   URGENTE
+PED-2026-0143   19/10/2026   NO PRAZO
+PED-2026-0144   26/10/2026   NO PRAZO
+PED-2026-0142   03/11/2026   NO PRAZO
+
+Sessão ses_de5999dabffeiTv2ZtCCD1AB2h
+Quadro e minutas para leitura humana em aula12/relatorios/quadro-semanal.md e aula12/minutas/.

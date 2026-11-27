@@ -1,0 +1,8 @@
+sessão                           agente             modelo                  entrada cache lido cache escrito   saída  contexto        US$
+ses_de5999dabffeiTv2ZtCCD1AB2h   assessor           openai/gpt-5.6-luna          21      20654         5596    2167      5774   0.004417
+ses_de5998bb4ffeV5W0oHl06Ref6b   conferente-prazos  openai/gpt-5.6-luna           6       1811         2195     439      2584   0.001113
+ses_de5996ab8ffeTA4uFJ55oCigAy   redator-oficios    openai/gpt-5.6-luna          18      18438         8146    3062      8540   0.006083
+ses_de598f314ffechNzNlMuxv0vGY   revisor-lgpd       openai/gpt-5.6-luna        1031       3366         5052    2284      6769   0.004277
+ses_de59876fbffe2L6DNd1AMzOGn7   redator-oficios    openai/gpt-5.6-luna          12       8420         4378    1214      4753   0.002722
+ses_de59840acffenthOuEihrWiMbI   revisor-lgpd       openai/gpt-5.6-luna           9       4222         4862    1167      5524   0.002702
+total                                                                          1097      56911        30229   10333             0.021314
