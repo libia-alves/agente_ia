@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Acompanhe as etapas, minutas e sessões do Mini Lab da Aula 12.">
+  <title>Mini Lab · Aula 12</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#inicio"><span class="brand-icon" aria-hidden="true">↳</span><span>Mini Lab<small>Aula 12 · OpenCode</small></span></a>
+    <nav aria-label="Navegação do laboratório">
+      <a href="#inicio" class="nav-current"><span aria-hidden="true">▦</span> Visão geral</a>
+      <a href="#agentes"><span aria-hidden="true">◇</span> Agentes</a>
+      <a href="#protocolos"><span aria-hidden="true">▤</span> Protocolos e minutas</a>
+      <a href="#delegacoes"><span aria-hidden="true">⇄</span> Delegações</a>
+      <a href="#consumo"><span aria-hidden="true">▥</span> Consumo</a>
+    </nav>
+    <p class="sidebar-note">Assessoria Técnica <br><span>Pedidos fictícios da aula</span></p>
+  </aside>
+  <main>
+    <header class="topbar" id="inicio">
+      <p>Laboratório de agentes</p>
+      <div class="top-actions">
+        <span class="local">Servidor local</span>
+        <button class="primary" id="executar" disabled><span aria-hidden="true">▶</span> Executar ao vivo</button>
+      </div>
+    </header>
+    <section class="hero" aria-labelledby="titulo">
+      <div class="hero-copy">
+        <p class="eyebrow">ASSESSORIA TÉCNICA</p>
+        <h1 id="titulo">Rotina semanal da Assessoria</h1>
+        <p>Da conferência de prazos à revisão de minutas, acompanhe o trabalho de cada agente no OpenCode.</p>
+      </div>
+      <div class="hero-side"><span>Data de referência</span><strong>09/10/2026</strong></div>
+    </section>
+    <div id="carregamento" role="status">Carregando registros do OpenCode…</div>
+    <div id="painel" hidden>
+      <div class="runbar">
+        <div><span id="estado" class="pill good" role="status">Rodada gravada</span><p id="mensagem">Nenhuma minuta foi enviada.</p></div>
+        <div class="switch" role="group" aria-label="Selecionar rodada">
+          <button type="button" data-modo="equipe" aria-pressed="true">Com equipe</button>
+          <button type="button" data-modo="build" aria-pressed="false">Sem subagentes</button>
+          <button type="button" data-modo="live" aria-pressed="false" hidden>Ao vivo</button>
+        </div>
+      </div>
+      <div id="indicadores" class="indicators" aria-label="Resumo da rodada"></div>
+      <section class="section" id="agentes">
+        <div class="section-head"><div><h2>Equipe de agentes</h2><p>Abra um agente para ver sua função, instruções e permissões.</p></div></div>
+        <div id="lista-agentes" class="agent-grid"></div>
+      </section>
+      <section class="section" id="protocolos">
+        <div class="section-head"><div><h2>Protocolos e minutas</h2><p>Selecione um pedido para conferir a minuta, o texto recebido e o parecer.</p></div><details class="quadro"><summary>Ver quadro semanal</summary><pre id="quadro-texto"></pre></details></div>
+        <div class="workspace">
+          <div id="lista-protocolos" class="protocol-list" aria-label="Protocolos"></div>
+          <article class="reader">
+            <div class="reader-head">
+              <div><p id="protocolo-id" class="eyebrow"></p><h3 id="protocolo-assunto">Selecione um protocolo</h3></div>
+              <span id="protocolo-prazo" class="pill"></span>
+            </div>
+            <div class="reader-tabs" role="group" aria-label="Documento exibido">
+              <button type="button" data-arquivo="minuta" aria-pressed="true">Minuta</button>
+              <button type="button" data-arquivo="pedido" aria-pressed="false">Pedido recebido</button>
+              <button type="button" data-arquivo="parecer" aria-pressed="false">Parecer LGPD</button>
+            </div>
+            <div id="documento" class="documento"></div>
+          </article>
+        </div>
+      </section>
+      <section class="section" id="delegacoes">
+        <div class="section-head"><div><h2>Delegações</h2><p>Veja o texto enviado pelo assessor e a resposta de cada subagente.</p></div></div>
+        <div id="lista-chamadas" class="stack"></div>
+      </section>
+      <section class="section" id="consumo">
+        <div class="section-head"><div><h2>Consumo das sessões</h2><p>Os custos são estimados com os tokens registrados pelo OpenCode.</p></div></div>
+        <div id="comparacao" class="compare-grid"></div>
+        <div class="table-wrap"><table><thead><tr><th>Agente</th><th>Entrada</th><th>Cache lido</th><th>Cache escrito</th><th>Saída</th><th>Contexto final</th><th>Custo</th></tr></thead><tbody id="medidas"></tbody></table></div>
+        <p id="sessao" class="session"></p>
+      </section>
+    </div>
+  </main>
+  <dialog id="detalhe" aria-labelledby="detalhe-titulo">
+    <div class="dialog-head"><h2 id="detalhe-titulo"></h2><form method="dialog"><button aria-label="Fechar detalhes">✕</button></form></div>
+    <div id="detalhe-conteudo"></div>
+  </dialog>
+</body>
+</html>
