@@ -4,6 +4,14 @@ Um agente que consulta contratos, escolhe ferramentas e simula acréscimos finan
 
 O cenário é inspirado no setor de contratos da SEFAZ. **Os contratos e os percentuais são fictícios**, preparados para aprendizado. A implementação utiliza modelos da OpenAI e LangChain, com apoio de IA no desenvolvimento e na elaboração do gabarito.
 
+## Roteiro para reproduzir a aula
+
+1. Em `aula03`, instale o ambiente descrito no [guia de execução](GUIA_EXECUCAO.md). Rode `python exemplo01.py` para entender as três ferramentas do assistente de contratos.
+2. Execute `python exemplo04.py validar` e confira as 12 consultas e seu gabarito.
+3. Configure a credencial a partir de `.env.example` e rode `python exemplo04.py executar --volume-mensal 1000`. A comparação usa chamadas reais.
+4. Use `python exemplo05.py --configuracao luna` para observar as falhas didáticas e a checagem de origem dos números.
+5. Separe um caso correto e um caso bloqueado para a apresentação. Compare acertos, tempo e custo seguindo [APRESENTACAO.md](APRESENTACAO.md).
+
 ## Comece por aqui
 
 - **Quer executar?** Siga o [guia de execução passo a passo](GUIA_EXECUCAO.md).
