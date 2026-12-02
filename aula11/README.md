@@ -2,6 +2,14 @@
 
 A Gerência de Protocolo e Arquivo recebe requerimentos funcionais, pedidos de acesso à informação e ofícios. O material do professor tem 14 protocolos fictícios em `dados/` e dois documentos recebidos em `documentos/`. O servidor `protocolo` calcula prazos em Python. O servidor `documentos` permite consultar os arquivos recebidos. As minutas e os relatórios vão para `respostas/` e `relatorios/`.
 
+## Roteiro para reproduzir a aula
+
+1. Prepare a VM e as versões indicadas nas etapas 1 e 2. Execute `python exemplo01.py` para conferir ferramentas, recursos, prompts e o erro esperado para um protocolo inexistente.
+2. Rode `opencode mcp list` e `opencode debug skill` para localizar os servidores e as skills. O arquivo `opencode.json` integra o protocolo e a leitura de documentos.
+3. Inicie `opencode` dentro da pasta, siga os pedidos das etapas 6 a 9 e confira as minutas em `respostas/` e os relatórios em `relatorios/`.
+4. Repita o acesso ao mesmo servidor usando Streamable HTTP pela etapa 10. Compare com o transporte stdio do primeiro teste.
+5. Confira as permissões e as estatísticas pela etapa 11. O material recebido é lido como dado e as respostas passam por revisão humana.
+
 ## 1. Conferir a VM Windows
 
 No PowerShell, confira o ambiente. Para o Python, use `py -3 --version` se o executável `python` estiver indisponível. Para usar as versões fixadas do servidor de documentos e do Inspector, use Node.js 24.22.1 ou superior da série 24.
