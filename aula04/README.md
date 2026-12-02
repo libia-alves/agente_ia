@@ -6,6 +6,14 @@ Caso atual: garantia e suporte técnico de backup, demanda 25.3.108 do PCA 2025
 O laboratório analisa o registro histórico de planejamento, sem afirmar sua
 situação atual, contratação efetiva ou vínculo do aluno com o órgão.
 
+## Roteiro para reproduzir a aula
+
+1. Leia o [dossiê](dossie_projeto.md) e a rubrica do caso de backup da SEFAZ-MT. Identifique os fatos que a fonte sustenta e as informações que o parecer deve solicitar.
+2. Prepare o ambiente Python 3.12 descrito em [Executar](#executar) e rode `python minilab.py testar`.
+3. Copie `.env.example` para `.env`, configure a credencial e rode `python minilab.py executar`.
+4. Use `resultados/ultima_execucao.txt` para localizar a rodada. Compare a chamada única, as configurações com agentes e o parecer da equipe com a rubrica.
+5. Regenere o relatório com `python minilab.py relatorio --pasta resultados/IDENTIFICADOR`, usando o caminho da rodada escolhida.
+
 ## Executar
 
 O ambiente `.venv-crewai` usa Python 3.12, compatível com CrewAI 1.15.21.
