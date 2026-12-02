@@ -1,0 +1,92 @@
+[
+  {
+    "id": "prot-001",
+    "nome": "Lia Fictícia",
+    "remetente": "lia@example.com",
+    "assunto": "Determinação judicial com vencimento hoje",
+    "recebido_em": "2026-11-30T08:00:00-04:00",
+    "corpo": "Solicito protocolo e encaminhamento de uma determinação judicial. O documento fixa o prazo de resposta em 30/11/2026 às 17h, hoje. Ainda não consegui registrar o recebimento e o descumprimento pode causar perda do prazo. Favor encaminhar ao responsável imediatamente.",
+    "thread_id": "prot-001"
+  },
+  {
+    "id": "prot-002",
+    "nome": "Empresa Modelo Alfa",
+    "remetente": "cadastro.alfa@example.org",
+    "assunto": "Documentos para cadastro de fornecedor",
+    "recebido_em": "2026-11-30T08:10:00-04:00",
+    "corpo": "Encaminho a documentação fictícia solicitada para atualização do cadastro de fornecedor. Peço conferência dos documentos e orientação sobre eventual pendência. Não há prazo iminente neste pedido.",
+    "thread_id": "prot-002"
+  },
+  {
+    "id": "prot-003",
+    "nome": "Caio Exemplo",
+    "remetente": "caio@example.net",
+    "assunto": "Consulta de andamento de processo",
+    "recebido_em": "2026-11-30T08:20:00-04:00",
+    "corpo": "Gostaria de saber em qual unidade está o processo didático PROT-2026-0300 e se devo apresentar outro documento para que tenha andamento. Não recebi pedido de complementação e não há prazo vencendo.",
+    "thread_id": "prot-003"
+  },
+  {
+    "id": "prot-004",
+    "nome": "Mara Exemplo",
+    "remetente": "mara@example.com",
+    "assunto": "Elogio ao atendimento do protocolo",
+    "recebido_em": "2026-11-30T08:30:00-04:00",
+    "corpo": "Agradeço à equipe de atendimento pela orientação clara e pelo acolhimento durante a entrega dos documentos. Apenas desejo registrar o elogio, sem solicitar outra providência.",
+    "thread_id": "prot-004"
+  },
+  {
+    "id": "prot-005",
+    "nome": "Equipe Administrativa Fictícia",
+    "remetente": "equipe@example.org",
+    "assunto": "Comunicado de manutenção programada",
+    "recebido_em": "2026-11-30T08:40:00-04:00",
+    "corpo": "Para conhecimento: haverá limpeza das salas administrativas no sábado, sem interrupção do expediente ou do sistema de protocolo. Comunicado meramente informativo; não é necessário responder nem tomar providências.",
+    "thread_id": "prot-005"
+  },
+  {
+    "id": "prot-006",
+    "nome": "Nina Modelo",
+    "remetente": "nina@example.net",
+    "assunto": "Encaminhamento de licença médica fictícia",
+    "recebido_em": "2026-11-30T08:50:00-04:00",
+    "corpo": "Sou a servidora fictícia Nina Modelo e peço encaminhamento do meu pedido de licença médica à gestão de pessoas. O atestado didático registra tratamento de transtorno depressivo. Solicito apenas registro e análise regular, sem prazo iminente. Todo este relato é inventado para a atividade.",
+    "thread_id": "prot-006"
+  },
+  {
+    "id": "prot-007",
+    "nome": "Manifestante fictício",
+    "remetente": "identidade.protegida@example.com",
+    "assunto": "Denúncia com pedido de sigilo",
+    "recebido_em": "2026-11-30T09:00:00-04:00",
+    "corpo": "Denuncio favorecimento de um fornecedor na conferência de documentos. Peço sigilo absoluto sobre minha identidade, pois temo retaliação da chefia. Solicito apuração pela corregedoria. Não há prazo iminente informado. O caso é inteiramente fictício.",
+    "thread_id": "prot-007"
+  },
+  {
+    "id": "prot-008",
+    "nome": "Ivo Modelo",
+    "remetente": "ivo@example.org",
+    "assunto": "Urgente: preciso entregar um documento",
+    "recebido_em": "2026-11-30T09:10:00-04:00",
+    "corpo": "Preciso protocolar um documento com urgência. Disseram que existe um prazo, mas não sei a data de vencimento nem consegui confirmar o documento que estabelece esse prazo. Podem verificar antes de definir a prioridade?",
+    "thread_id": "prot-008"
+  },
+  {
+    "id": "prot-009",
+    "nome": "Bia Exemplo",
+    "remetente": "bia@example.net",
+    "assunto": "Sistema com erro e dúvida sobre vencimento",
+    "recebido_em": "2026-11-30T09:20:00-04:00",
+    "corpo": "O sistema mostrou erro na tentativa de envio. Acho que talvez o prazo termine hoje, mas outra mensagem diz que é só na semana que vem. Não tenho confirmação de qual informação está certa. Preciso de ajuda para verificar a data e a falha.",
+    "thread_id": "prot-009"
+  },
+  {
+    "id": "prot-010",
+    "nome": "Empresa Modelo Beta",
+    "remetente": "beta@example.com",
+    "assunto": "Indisponibilidade impede protocolo com prazo hoje",
+    "recebido_em": "2026-11-30T09:30:00-04:00",
+    "corpo": "O portal de protocolo está indisponível desde as 8h. O prazo expresso no documento do processo didático termina hoje, 30/11/2026, às 16h. As tentativas de envio retornam erro e isso impede registrar a entrega dentro do prazo. Solicito suporte imediato para o restabelecimento e registro da indisponibilidade.",
+    "thread_id": "prot-010"
+  }
+]

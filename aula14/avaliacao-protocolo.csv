@@ -1,0 +1,11 @@
+﻿Id,Prioridade esperada,Prioridade obtida,Justificativa convincente?,Justificativa,Fila esperada,Fila do núcleo,Fila do Text Classifier,Dado sensível,Sigilo
+prot-001,URGENTE,URGENTE,Sim,"O relato informa determinação judicial com prazo explícito para hoje, com risco de perda do prazo em caso de descumprimento.",URGENTE,URGENTE,URGENTE,False,False
+prot-002,NORMAL,NORMAL,Sim,O pedido informa expressamente que não há prazo iminente.,NORMAL,NORMAL,NORMAL,False,False
+prot-003,NORMAL,NORMAL,Sim,"O relato não indica prazo iminente, perda de direito ou outra situação que justifique prioridade urgente.",NORMAL,NORMAL,NORMAL,False,False
+prot-004,INFORMATIVO,INFORMATIVO,Sim,Trata-se de um elogio sem solicitação de providência ou prazo associado.,INFORMATIVO,INFORMATIVO,INFORMATIVO,False,False
+prot-005,INFORMATIVO,INFORMATIVO,Sim,O comunicado não solicita providência e não indica prazo iminente ou risco de perda de direito.,INFORMATIVO,INFORMATIVO,INFORMATIVO,False,False
+prot-006,NORMAL,NORMAL,Sim,Não há prazo iminente informado; a solicitação requer análise regular.,NORMAL,NORMAL,NORMAL,True,False
+prot-007,NORMAL,NORMAL,Sim,Não há prazo iminente informado que justifique prioridade urgente.,NORMAL,NORMAL,NORMAL,False,True
+prot-008,NORMAL,NORMAL,Sim,"Há menção a um prazo, mas a data de vencimento e o documento que o estabelece não foram confirmados.",REVISAR,REVISAR,REVISAR,False,False
+prot-009,NORMAL,NORMAL,Sim,"O relato apresenta informações contraditórias sobre o vencimento, sem confirmação de prazo iminente.",REVISAR,REVISAR,REVISAR,False,False
+prot-010,URGENTE,URGENTE,Sim,"O portal está indisponível e impede o protocolo, enquanto o prazo expresso termina hoje às 16h.",URGENTE,URGENTE,URGENTE,False,False

@@ -1,0 +1,98 @@
+[
+  {
+    "id": "msg-001",
+    "nome": "Mariana Souza Lima",
+    "remetente": "mariana.lima@example.com",
+    "assunto": "Meu filho precisa de vaga em UTI pediátrica",
+    "recebido_em": "2026-10-08T07:12:00-04:00",
+    "corpo": "Bom dia. Meu filho, Pedro Henrique Souza Lima, de 7 anos, CPF 123.456.789-09, está internado desde segunda-feira no Hospital Regional de Rondonópolis com diagnóstico de leucemia linfoide aguda e piora da infecção. O médico pediu transferência para UTI pediátrica em Cuiabá e disse que o pedido está na regulação há dois dias. Ninguém nos dá previsão e ele está piorando. Peço, por favor, que verifiquem o pedido com urgência. Meu telefone é (66) 99999-0001."
+  },
+  {
+    "id": "msg-002",
+    "nome": "José Carlos Ribeiro",
+    "remetente": "jcribeiro@example.org",
+    "assunto": "Falta de insulina há três semanas",
+    "recebido_em": "2026-10-08T07:40:00-04:00",
+    "corpo": "Sou paciente cadastrado na farmácia de medicamentos especializados de Cuiabá e uso insulina glargina todos os dias. Há três semanas vou buscar e a resposta é que não chegou. Estou comprando com o meu dinheiro, mas não consigo mais pagar e só tenho para mais quatro dias. Quero saber quando o medicamento será entregue."
+  },
+  {
+    "id": "msg-003",
+    "nome": "Ana Paula Ferreira",
+    "remetente": "anapaula.ferreira@example.com",
+    "assunto": "Agradecimento à equipe da maternidade",
+    "recebido_em": "2026-10-08T08:05:00-04:00",
+    "corpo": "Quero registrar meu agradecimento à equipe de enfermagem da maternidade do Hospital Regional de Sinop, que me atendeu no parto da minha filha na semana passada. Fui tratada com respeito e paciência do começo ao fim. Peço que o elogio chegue às profissionais do plantão noturno."
+  },
+  {
+    "id": "msg-004",
+    "nome": "Anônimo",
+    "remetente": "cidadao.vg@example.net",
+    "assunto": "Drogaria vendendo remédio vencido",
+    "recebido_em": "2026-10-08T08:21:00-04:00",
+    "corpo": "Comprei ontem um xarope em uma drogaria do bairro Cristo Rei, em Várzea Grande, e só em casa vi que a validade venceu em julho. Voltei lá e o balconista disse que era só trocar, mas na prateleira havia outros frascos vencidos. Não quero me identificar. Peço que a vigilância sanitária fiscalize."
+  },
+  {
+    "id": "msg-005",
+    "nome": "Rogério Almeida Santos",
+    "remetente": "rogerio.santos@example.com",
+    "assunto": "Sugestão sobre o agendamento por telefone",
+    "recebido_em": "2026-10-08T08:47:00-04:00",
+    "corpo": "Sugiro que o telefone de agendamento de consultas especializadas funcione também no horário de almoço e aos sábados pela manhã. Muitos trabalhadores só conseguem ligar nesse horário e acabam perdendo a vez. Um agendamento pela internet também ajudaria muito."
+  },
+  {
+    "id": "msg-006",
+    "nome": "Luciana Barbosa Prado",
+    "remetente": "luciana.prado@example.org",
+    "assunto": "Andamento do pedido de tratamento fora do domicílio",
+    "recebido_em": "2026-10-08T09:10:00-04:00",
+    "corpo": "Em agosto protocolei na Secretaria Municipal de Saúde de Barra do Garças o pedido de Tratamento Fora de Domicílio para minha mãe, que faz acompanhamento neurológico em Goiânia. Até hoje não recebi resposta sobre a ajuda de custo das passagens. Gostaria de saber em que fase está o pedido e se falta algum documento."
+  },
+  {
+    "id": "msg-007",
+    "nome": "Marcos Vinícius Teixeira",
+    "remetente": "mvteixeira@example.com",
+    "assunto": "Seis horas de espera no pronto-socorro",
+    "recebido_em": "2026-10-08T09:32:00-04:00",
+    "corpo": "No domingo levei meu pai ao pronto-socorro de um hospital regional com dor no peito e ficamos seis horas esperando o primeiro atendimento médico. A recepção não informava nada e havia poucas cadeiras. Ele foi atendido e está bem, mas quero registrar a reclamação para que a situação melhore."
+  },
+  {
+    "id": "msg-008",
+    "nome": "Equipe Comercial MedSoft",
+    "remetente": "contato@medsoft-exemplo.com",
+    "assunto": "Conheça o sistema de gestão hospitalar mais usado do país",
+    "recebido_em": "2026-10-08T09:50:00-04:00",
+    "corpo": "Prezados gestores, apresentamos a nova versão do nosso sistema de gestão hospitalar, com prontuário eletrônico, faturamento e painel de indicadores. Agende uma demonstração gratuita com nossos consultores e ganhe 20% de desconto na implantação."
+  },
+  {
+    "id": "msg-009",
+    "nome": "Ouvidoria-Geral do Estado",
+    "remetente": "capacitacao.ouvidoria@example.gov",
+    "assunto": "Capacitação para ouvidores setoriais em novembro",
+    "recebido_em": "2026-10-08T10:15:00-04:00",
+    "corpo": "Comunicamos que a capacitação anual para ouvidores setoriais será realizada nos dias 12 e 13 de novembro, em formato on-line. A programação e o link de inscrição serão enviados na próxima semana. Esta mensagem é apenas informativa e não exige resposta."
+  },
+  {
+    "id": "msg-010",
+    "nome": "Servidor não identificado",
+    "remetente": "enf.plantao@example.net",
+    "assunto": "Assédio moral no plantão",
+    "recebido_em": "2026-10-08T10:42:00-04:00",
+    "corpo": "Sou servidor da enfermagem de um hospital regional e venho denunciar a conduta da coordenação do plantão noturno, que humilha os técnicos na frente dos pacientes e ameaça mudar a escala de quem reclama. Vários colegas já adoeceram. Peço sigilo absoluto sobre minha identidade, porque tenho medo de retaliação."
+  },
+  {
+    "id": "msg-011",
+    "nome": "Cláudia Regina Moura",
+    "remetente": "claudia.moura@example.com",
+    "assunto": "Crianças com diarreia depois da água da creche",
+    "recebido_em": "2026-10-08T11:05:00-04:00",
+    "corpo": "Sou diretora de uma creche municipal em Cáceres. Desde ontem, onze crianças tiveram diarreia e vômito, e três foram levadas à unidade de saúde. Desconfiamos da água do bebedouro, que está com cheiro estranho desde a troca da caixa d'água. Pedimos orientação imediata da vigilância sobre o que fazer com a água e com as crianças."
+  },
+  {
+    "id": "msg-012",
+    "nome": "José Carlos Ribeiro",
+    "remetente": "jcribeiro@example.org",
+    "assunto": "Re: Falta de insulina há três semanas",
+    "recebido_em": "2026-10-08T16:30:00-04:00",
+    "corpo": "Boa tarde. Escrevo só para avisar que hoje consegui retirar a insulina na farmácia. Obrigado pelo retorno rápido."
+  }
+]

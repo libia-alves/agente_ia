@@ -1,0 +1,124 @@
+{
+  "name": "Aula 14 - Simulação de falha do minilab",
+  "nodes": [
+    {
+      "id": "5e9d0ebb-3b2c-47b5-9d94-2a77763ba822",
+      "name": "Início por webhook",
+      "webhookId": "94fe16ec-1832-42a6-b781-5571f2fda4e4",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "aula14-simulacao-falha",
+        "options": {}
+      }
+    },
+    {
+      "id": "5fd7d574-0c9b-4045-b3b7-410eb716c7a4",
+      "name": "E-mail recebido",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// Um e-mail de teste; o nó seguinte usa um modelo inexistente para provocar a falha.\nreturn [{ json: {\n    \"id\": \"msg-005\",\n    \"nome\": \"Rogério Almeida Santos\",\n    \"remetente\": \"rogerio.santos@example.com\",\n    \"assunto\": \"Sugestão sobre o agendamento por telefone\",\n    \"recebido_em\": \"2026-10-08T08:47:00-04:00\",\n    \"corpo\": \"Sugiro que o telefone de agendamento de consultas especializadas funcione também no horário de almoço e aos sábados pela manhã. Muitos trabalhadores só conseguem ligar nesse horário e acabam perdendo a vez. Um agendamento pela internet também ajudaria muito.\"\n  } }];\n"
+      }
+    },
+    {
+      "id": "266c4a92-baf7-4cf4-b9a5-6e5886f27bd0",
+      "name": "Classificar e-mail",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.3,
+      "position": [
+        460,
+        0
+      ],
+      "parameters": {
+        "resource": "text",
+        "operation": "response",
+        "modelId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "modelo-inexistente"
+        },
+        "responses": {
+          "values": [
+            {
+              "type": "text",
+              "role": "system",
+              "content": "Você faz a triagem dos e-mails recebidos pela Ouvidoria da Secretaria de Estado de Saúde de Mato Grosso (SES-MT). Para o e-mail recebido, preencha os campos do formato pedido:\n\n- tipo: o tipo da manifestação, conforme a Lei nº 13.460/2017: RECLAMACAO, DENUNCIA, SOLICITACAO, SUGESTAO ou ELOGIO. Use OUTRO quando a mensagem não for uma manifestação, como propaganda ou comunicado.\n- prioridade: URGENTE quando houver risco atual à vida ou à saúde de pessoas, como espera por leito ou transferência, falta de medicamento de uso contínuo, surto ou contaminação; NORMAL para as demais manifestações, que exigem resposta no prazo regular; INFORMATIVO para mensagens que não exigem providência, como elogios, agradecimentos, comunicados e propaganda.\n- unidade: a área que deve tratar o assunto: REGULACAO, ASSISTENCIA_FARMACEUTICA, VIGILANCIA_SANITARIA, ATENCAO_HOSPITALAR, GESTAO_DE_PESSOAS ou OUVIDORIA.\n- resumo: uma frase que descreva o pedido, sem nomes, CPF, telefone ou endereço.\n- dado_sensivel: true se o e-mail contiver dado de saúde de pessoa identificável, como diagnóstico, doença, tratamento ou exame; false nos demais casos.\n- justificativa: uma frase que explique a prioridade atribuída.\n\nNão acrescente fatos que o e-mail não contém."
+            },
+            {
+              "type": "text",
+              "role": "user",
+              "content": "=Remetente: {{ $json.nome }} <{{ $json.remetente }}>\nAssunto: {{ $json.assunto }}\n\n{{ $json.corpo }}"
+            }
+          ]
+        },
+        "simplify": true,
+        "options": {
+          "store": false,
+          "reasoning": {
+            "reasoningOptions": {
+              "effort": "low",
+              "summary": "none"
+            }
+          },
+          "textFormat": {
+            "textOptions": {
+              "type": "json_schema",
+              "name": "triagem_ouvidoria",
+              "schema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"tipo\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"RECLAMACAO\",\n        \"DENUNCIA\",\n        \"SOLICITACAO\",\n        \"SUGESTAO\",\n        \"ELOGIO\",\n        \"OUTRO\"\n      ]\n    },\n    \"prioridade\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"URGENTE\",\n        \"NORMAL\",\n        \"INFORMATIVO\"\n      ]\n    },\n    \"unidade\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"REGULACAO\",\n        \"ASSISTENCIA_FARMACEUTICA\",\n        \"VIGILANCIA_SANITARIA\",\n        \"ATENCAO_HOSPITALAR\",\n        \"GESTAO_DE_PESSOAS\",\n        \"OUVIDORIA\"\n      ]\n    },\n    \"resumo\": {\n      \"type\": \"string\"\n    },\n    \"dado_sensivel\": {\n      \"type\": \"boolean\"\n    },\n    \"justificativa\": {\n      \"type\": \"string\"\n    }\n  },\n  \"required\": [\n    \"tipo\",\n    \"prioridade\",\n    \"unidade\",\n    \"resumo\",\n    \"dado_sensivel\",\n    \"justificativa\"\n  ],\n  \"additionalProperties\": false\n}",
+              "strict": true
+            }
+          }
+        }
+      },
+      "credentials": {
+        "openAiApi": {
+          "id": "yrdqwWhCu18WTqwp",
+          "name": "OpenAI do curso"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Início por webhook": {
+      "main": [
+        [
+          {
+            "node": "E-mail recebido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "E-mail recebido": {
+      "main": [
+        [
+          {
+            "node": "Classificar e-mail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "saveManualExecutions": true,
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "errorWorkflow": "FIEINgIqRZrHpUZi",
+    "timezone": "America/Cuiaba",
+    "executionOrder": "v1"
+  },
+  "pinData": null
+}

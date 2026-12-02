@@ -1,0 +1,5 @@
+﻿Fluxo,Execução,Mensagens,Tempo (s),Tokens de entrada,Tokens de saída,Tokens totais,Origem dos tokens,Custo do lote (USD),Custo por mil mensagens (USD)
+SES original,8,12,"23,705",6972,1236,8208,Uso retornado pela OpenAI,"0,00287760","0,239800"
+SES revisado,9,12,"28,413",7152,1233,8385,Uso retornado pela OpenAI,"0,00291000","0,242500"
+Protocolo núcleo,10,10,"29,244",8859,1050,9909,Uso retornado pela OpenAI,"0,00303180","0,303180"
+Protocolo Text Classifier,2,10,"4,124",7175,292,7467,Estimativa do n8n por chamada,"0,00178540","0,178540"

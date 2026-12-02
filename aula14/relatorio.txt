@@ -1,0 +1,121 @@
+MINI LAB DE TRIAGEM NO N8N — AULA 14
+30 de novembro de 2026 · America/Cuiaba
+
+Instância local
+http://127.0.0.1:5678/ · n8n 2.42.5, contêiner n8n_aula13
+Os dois fluxos de falha estão publicados. Os fluxos manuais e o fluxo Gmail
+estão disponíveis no editor. Os JSONs importáveis estão em workflows/.
+Em outra instância, selecione as credenciais locais e indique o workflow 03
+em Settings > Error workflow nos workflows 02 e 05 após a importação.
+
+1 e 2 — Triagem da SES e revisão da prioridade
+
+A execução 8 gravou 12 linhas em triagem_ouvidoria. O resultado foi
+3 URGENTE, 5 NORMAL e 4 INFORMATIVO. A execução 9 repetiu o lote com a
+regra que inclui medicamento vencido à venda, mesmo sem dano consumado.
+Apenas o msg-004 passou de NORMAL para URGENTE. O relato de venda em
+andamento justifica apuração prioritária pelo risco potencial. Mantive as
+prioridades dos outros 11 e-mails após ler as justificativas.
+
+A tabela agora guarda os dois lotes de 12 linhas. A avaliação por mensagem
+está em avaliacao-ses.csv. As prioridades esperadas foram inferidas dos
+critérios e do conteúdo do material disponível. O texto da seção 6.2 não
+acompanhava os arquivos locais.
+
+Execução 8  http://127.0.0.1:5678/workflow/xtdW1pqnLcbH6MPE/executions/8
+Execução 9  http://127.0.0.1:5678/workflow/Gi9PVN0heU3q7HBp/executions/9
+
+3 e 4 — Adaptação e comparação
+
+Setor usado no exercício — Superintendência de Protocolo da SEFAZ-MT.
+Tipos — RECLAMACAO, DENUNCIA, SOLICITACAO, SUGESTAO, ELOGIO e OUTRO.
+URGENTE — prazo explícito para hoje ou o próximo dia útil com risco de
+perda de direito, ordem judicial com prazo iminente ou falha no protocolo
+que impeça o cumprimento de um prazo iminente informado.
+NORMAL — demanda que requer providência regular, como cadastro,
+acompanhamento, documentação, reclamação, sugestão ou denúncia.
+INFORMATIVO — elogio, agradecimento, propaganda ou comunicado sem providência.
+Prazo incerto ou contraditório recebe NORMAL provisoriamente e vai para
+REVISAR. A lista fechada contém PROTOCOLO, CADASTRO_FORNECEDORES,
+ATENDIMENTO, GESTAO_DE_PESSOAS, CORREGEDORIA, SUPORTE_SISTEMAS e
+ADMINISTRATIVO. Os nomes e critérios são didáticos e precisam de validação
+pelo setor.
+
+O esquema JSON estrito exige tipo, prioridade, unidade, resumo,
+dado_sensivel, justificativa, sigilo e necessita_revisao. O resumo e a
+justificativa devem evitar identificação pessoal e detalhes de saúde.
+O roteiro fictício está em emails-protocolo-sefaz.json. Os resultados e
+justificativas dos dez casos estão em avaliacao-protocolo.csv.
+
+Núcleo e Text Classifier concordaram nos 10 encaminhamentos. Foram 2 URGENTE,
+4 NORMAL, 2 INFORMATIVO e 2 REVISAR. Os casos ambíguos foram prot-008 e
+prot-009. O prot-006 foi marcado como dado sensível. No prot-007, a tabela
+gravou sigilo=true e deixou o remetente em branco. Essa omissão se aplica
+ao registro de triagem. A mensagem de origem permanece acessível a quem tem
+permissão nas execuções salvas do laboratório.
+
+O núcleo demorou 29,244 s, com 8.859 tokens de entrada e 1.050 de saída.
+O Text Classifier demorou 4,124 s, cerca de 7,1 vezes menos tempo neste lote,
+e registrou uma estimativa de 7.175 tokens de entrada e 292 de saída. Ele
+classifica apenas a fila. O núcleo também retorna unidade, resumo,
+justificativa e indicadores de sensibilidade, sigilo e revisão.
+Execução 10  http://127.0.0.1:5678/workflow/nhi3VXkBGN37Svqh/executions/10
+Execução 2   http://127.0.0.1:5678/workflow/x3equgGOiFRIb600/executions/2
+
+Tarifa pública de referência do gpt-5.6-luna — US$ 0,20 por milhão de tokens
+de entrada e US$ 1,20 por milhão de saída. O cálculo considera entrada sem
+desconto por cache. O núcleo custou cerca de US$ 0,00303180 pelo lote de 10.
+Estimativa mensal = US$ 0,00030318 × volume real mensal do setor.
+Com 1.000 mensagens por mês, a projeção é US$ 0,30318. O volume real não
+estava disponível. O custo estimado da variante é US$ 0,17854 por mil.
+As medições dos quatro lotes estão em metricas.csv.
+Tarifas  https://developers.openai.com/api/docs/models/gpt-5.6-luna
+
+5 — Registro da falha
+
+O endpoint de produção respondeu HTTP 200 e iniciou a execução 5. A chamada
+ao modelo inexistente falhou no nó “Classificar e-mail”. O workflow de erro
+concluiu a execução 6 e gravou uma linha em triagem_falhas. A consulta ao
+endereço gravado confirmou que a execução 5 está em erro.
+
+curl -X POST http://127.0.0.1:5678/webhook/aula14-simulacao-falha -H 'Content-Type: application/json' -d '{}'
+
+Execução gravada  http://localhost:5678/workflow/vLIcgzK7HrDjQcRe/executions/5
+Cada novo POST produz uma nova linha. A chave local da API para a consulta
+está em ~/chaves/.env, com acesso restrito ao usuário do sistema.
+
+6 — Gmail e Google Sheets em conta de teste
+
+O workflow Gmail está importado e despublicado. O teste ponta a ponta
+depende de uma conta Google de teste autenticada e de uma planilha dessa
+conta. Use OAuth em modo Testing e inclua a conta como usuária de teste.
+Ative as APIs Gmail, Sheets e Drive e cadastre o URL de redirecionamento
+mostrado nas credenciais do n8n. Associe Gmail OAuth2 API aos nós Gmail
+e Google Sheets OAuth2 API ao nó “Registrar na planilha”.
+Guia OAuth  https://docs.n8n.io/integrations/builtin/credentials/google/oauth-single-service/
+
+Crie os rótulos aula14-teste, aula14-urgente, aula14-normal,
+aula14-informativo e aula14-revisar. Substitua os quatro Label_ID_* por
+seus IDs. O gatilho lê mensagens não lidas da caixa de entrada com o
+rótulo aula14-teste e AULA14 no assunto. A busca exclui os quatro rótulos
+de saída para evitar processar novamente itens já rotulados.
+
+No Google Sheets, crie a aba Triagem e coloque estes cabeçalhos em A1:M1
+protocolo, mensagem_id, remetente, assunto, tipo, prioridade, unidade,
+resumo, dado_sensivel, resposta_padrao, recebido_em, sigilo, necessita_revisao.
+Selecione a planilha no n8n e use apenas um endereço de teste para o aviso
+de plantão. Publique na conta de teste e envie prot-001, prot-002 e prot-004
+com AULA14 no assunto e o rótulo aula14-teste na entrada. Use, no prot-001,
+a data do dia do teste no corpo. Confira três linhas, três rótulos
+respectivos, três rascunhos e o aviso interno para o caso urgente.
+Os rascunhos de casos sensíveis, sigilosos ou em revisão ficam a cargo da
+equipe autorizada. Nenhum e-mail externo foi enviado nesta execução do lab.
+
+7 — Ficha de governança proposta para validação pelo órgão
+
+Dados sensíveis — Dados de saúde identificáveis em pedidos de licença, atestados e relatos que mencionem diagnóstico, tratamento ou exame. Identidades em denúncias também exigem acesso restrito.
+Envio ao provedor — Admissível para dados fictícios no piloto. Encaminhamento de dados reais exige minimização antes do envio, avaliação jurídica e de privacidade, definição da base do art. 11 junto ao art. 23 da LGPD e, quando aplicável, mecanismo de transferência internacional do art. 33. https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm
+Retenção — O n8n local usa expurgo por idade de 14 dias, sujeito ao limite de 10.000 execuções. O fluxo Gmail guarda falhas e desabilita o salvamento de sucessos e execuções manuais. A retenção da planilha e da caixa de entrada segue a política institucional a validar. https://docs.n8n.io/hosting/scaling/execution-data/
+Fila NORMAL — Equipe de triagem do Protocolo confere prioridade, unidade e encaminhamento.
+Fila de revisão manual — Servidor de plantão ou supervisor do Protocolo confirma prazo e prioridade e encaminha casos sensíveis à unidade com acesso autorizado.
+Envio dos rascunhos — Servidor autorizado da unidade responsável revisa e envia o rascunho manualmente.

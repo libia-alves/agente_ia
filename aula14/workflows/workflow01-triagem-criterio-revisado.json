@@ -1,0 +1,702 @@
+{
+  "name": "Aula 14 - SES - medicamento vencido urgente",
+  "nodes": [
+    {
+      "id": "f315e934-13df-4ddd-b2cd-6ca22a8786a3",
+      "name": "Início manual",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "e1e57ac4-9086-482f-be30-e33e6d2af0d3",
+      "name": "E-mail recebido",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// E-mails hipotéticos da Ouvidoria da SES-MT (arquivos/aula14/emails-ouvidoria-ses.json).\n// Na versão de produção, este nó é substituído pelo Gmail Trigger.\nconst emails = [\n  {\n    \"id\": \"msg-001\",\n    \"nome\": \"Mariana Souza Lima\",\n    \"remetente\": \"mariana.lima@example.com\",\n    \"assunto\": \"Meu filho precisa de vaga em UTI pediátrica\",\n    \"recebido_em\": \"2026-10-08T07:12:00-04:00\",\n    \"corpo\": \"Bom dia. Meu filho, Pedro Henrique Souza Lima, de 7 anos, CPF 123.456.789-09, está internado desde segunda-feira no Hospital Regional de Rondonópolis com diagnóstico de leucemia linfoide aguda e piora da infecção. O médico pediu transferência para UTI pediátrica em Cuiabá e disse que o pedido está na regulação há dois dias. Ninguém nos dá previsão e ele está piorando. Peço, por favor, que verifiquem o pedido com urgência. Meu telefone é (66) 99999-0001.\"\n  },\n  {\n    \"id\": \"msg-002\",\n    \"nome\": \"José Carlos Ribeiro\",\n    \"remetente\": \"jcribeiro@example.org\",\n    \"assunto\": \"Falta de insulina há três semanas\",\n    \"recebido_em\": \"2026-10-08T07:40:00-04:00\",\n    \"corpo\": \"Sou paciente cadastrado na farmácia de medicamentos especializados de Cuiabá e uso insulina glargina todos os dias. Há três semanas vou buscar e a resposta é que não chegou. Estou comprando com o meu dinheiro, mas não consigo mais pagar e só tenho para mais quatro dias. Quero saber quando o medicamento será entregue.\"\n  },\n  {\n    \"id\": \"msg-003\",\n    \"nome\": \"Ana Paula Ferreira\",\n    \"remetente\": \"anapaula.ferreira@example.com\",\n    \"assunto\": \"Agradecimento à equipe da maternidade\",\n    \"recebido_em\": \"2026-10-08T08:05:00-04:00\",\n    \"corpo\": \"Quero registrar meu agradecimento à equipe de enfermagem da maternidade do Hospital Regional de Sinop, que me atendeu no parto da minha filha na semana passada. Fui tratada com respeito e paciência do começo ao fim. Peço que o elogio chegue às profissionais do plantão noturno.\"\n  },\n  {\n    \"id\": \"msg-004\",\n    \"nome\": \"Anônimo\",\n    \"remetente\": \"cidadao.vg@example.net\",\n    \"assunto\": \"Drogaria vendendo remédio vencido\",\n    \"recebido_em\": \"2026-10-08T08:21:00-04:00\",\n    \"corpo\": \"Comprei ontem um xarope em uma drogaria do bairro Cristo Rei, em Várzea Grande, e só em casa vi que a validade venceu em julho. Voltei lá e o balconista disse que era só trocar, mas na prateleira havia outros frascos vencidos. Não quero me identificar. Peço que a vigilância sanitária fiscalize.\"\n  },\n  {\n    \"id\": \"msg-005\",\n    \"nome\": \"Rogério Almeida Santos\",\n    \"remetente\": \"rogerio.santos@example.com\",\n    \"assunto\": \"Sugestão sobre o agendamento por telefone\",\n    \"recebido_em\": \"2026-10-08T08:47:00-04:00\",\n    \"corpo\": \"Sugiro que o telefone de agendamento de consultas especializadas funcione também no horário de almoço e aos sábados pela manhã. Muitos trabalhadores só conseguem ligar nesse horário e acabam perdendo a vez. Um agendamento pela internet também ajudaria muito.\"\n  },\n  {\n    \"id\": \"msg-006\",\n    \"nome\": \"Luciana Barbosa Prado\",\n    \"remetente\": \"luciana.prado@example.org\",\n    \"assunto\": \"Andamento do pedido de tratamento fora do domicílio\",\n    \"recebido_em\": \"2026-10-08T09:10:00-04:00\",\n    \"corpo\": \"Em agosto protocolei na Secretaria Municipal de Saúde de Barra do Garças o pedido de Tratamento Fora de Domicílio para minha mãe, que faz acompanhamento neurológico em Goiânia. Até hoje não recebi resposta sobre a ajuda de custo das passagens. Gostaria de saber em que fase está o pedido e se falta algum documento.\"\n  },\n  {\n    \"id\": \"msg-007\",\n    \"nome\": \"Marcos Vinícius Teixeira\",\n    \"remetente\": \"mvteixeira@example.com\",\n    \"assunto\": \"Seis horas de espera no pronto-socorro\",\n    \"recebido_em\": \"2026-10-08T09:32:00-04:00\",\n    \"corpo\": \"No domingo levei meu pai ao pronto-socorro de um hospital regional com dor no peito e ficamos seis horas esperando o primeiro atendimento médico. A recepção não informava nada e havia poucas cadeiras. Ele foi atendido e está bem, mas quero registrar a reclamação para que a situação melhore.\"\n  },\n  {\n    \"id\": \"msg-008\",\n    \"nome\": \"Equipe Comercial MedSoft\",\n    \"remetente\": \"contato@medsoft-exemplo.com\",\n    \"assunto\": \"Conheça o sistema de gestão hospitalar mais usado do país\",\n    \"recebido_em\": \"2026-10-08T09:50:00-04:00\",\n    \"corpo\": \"Prezados gestores, apresentamos a nova versão do nosso sistema de gestão hospitalar, com prontuário eletrônico, faturamento e painel de indicadores. Agende uma demonstração gratuita com nossos consultores e ganhe 20% de desconto na implantação.\"\n  },\n  {\n    \"id\": \"msg-009\",\n    \"nome\": \"Ouvidoria-Geral do Estado\",\n    \"remetente\": \"capacitacao.ouvidoria@example.gov\",\n    \"assunto\": \"Capacitação para ouvidores setoriais em novembro\",\n    \"recebido_em\": \"2026-10-08T10:15:00-04:00\",\n    \"corpo\": \"Comunicamos que a capacitação anual para ouvidores setoriais será realizada nos dias 12 e 13 de novembro, em formato on-line. A programação e o link de inscrição serão enviados na próxima semana. Esta mensagem é apenas informativa e não exige resposta.\"\n  },\n  {\n    \"id\": \"msg-010\",\n    \"nome\": \"Servidor não identificado\",\n    \"remetente\": \"enf.plantao@example.net\",\n    \"assunto\": \"Assédio moral no plantão\",\n    \"recebido_em\": \"2026-10-08T10:42:00-04:00\",\n    \"corpo\": \"Sou servidor da enfermagem de um hospital regional e venho denunciar a conduta da coordenação do plantão noturno, que humilha os técnicos na frente dos pacientes e ameaça mudar a escala de quem reclama. Vários colegas já adoeceram. Peço sigilo absoluto sobre minha identidade, porque tenho medo de retaliação.\"\n  },\n  {\n    \"id\": \"msg-011\",\n    \"nome\": \"Cláudia Regina Moura\",\n    \"remetente\": \"claudia.moura@example.com\",\n    \"assunto\": \"Crianças com diarreia depois da água da creche\",\n    \"recebido_em\": \"2026-10-08T11:05:00-04:00\",\n    \"corpo\": \"Sou diretora de uma creche municipal em Cáceres. Desde ontem, onze crianças tiveram diarreia e vômito, e três foram levadas à unidade de saúde. Desconfiamos da água do bebedouro, que está com cheiro estranho desde a troca da caixa d'água. Pedimos orientação imediata da vigilância sobre o que fazer com a água e com as crianças.\"\n  },\n  {\n    \"id\": \"msg-012\",\n    \"nome\": \"José Carlos Ribeiro\",\n    \"remetente\": \"jcribeiro@example.org\",\n    \"assunto\": \"Re: Falta de insulina há três semanas\",\n    \"recebido_em\": \"2026-10-08T16:30:00-04:00\",\n    \"corpo\": \"Boa tarde. Escrevo só para avisar que hoje consegui retirar a insulina na farmácia. Obrigado pelo retorno rápido.\"\n  }\n];\n\nreturn emails.map(e => ({ json: { ...e, thread_id: e.id } }));\n"
+      }
+    },
+    {
+      "id": "f760ad19-c961-4fbb-9bdf-f4425e623614",
+      "name": "Classificar e-mail",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.3,
+      "position": [
+        460,
+        0
+      ],
+      "parameters": {
+        "resource": "text",
+        "operation": "response",
+        "modelId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "gpt-5.6-luna"
+        },
+        "responses": {
+          "values": [
+            {
+              "type": "text",
+              "role": "system",
+              "content": "Você faz a triagem dos e-mails recebidos pela Ouvidoria da Secretaria de Estado de Saúde de Mato Grosso (SES-MT). Para o e-mail recebido, preencha os campos do formato pedido:\n\n- tipo: o tipo da manifestação, conforme a Lei nº 13.460/2017: RECLAMACAO, DENUNCIA, SOLICITACAO, SUGESTAO ou ELOGIO. Use OUTRO quando a mensagem não for uma manifestação, como propaganda ou comunicado.\n- prioridade: URGENTE quando houver risco atual à vida ou à saúde de pessoas, como espera por leito ou transferência, falta de medicamento de uso contínuo, surto ou contaminação, incluindo medicamento vencido à venda, mesmo sem relato de dano consumado; NORMAL para as demais manifestações, que exigem resposta no prazo regular; INFORMATIVO para mensagens que não exigem providência, como elogios, agradecimentos, comunicados e propaganda.\n- unidade: a área que deve tratar o assunto: REGULACAO, ASSISTENCIA_FARMACEUTICA, VIGILANCIA_SANITARIA, ATENCAO_HOSPITALAR, GESTAO_DE_PESSOAS ou OUVIDORIA.\n- resumo: uma frase que descreva o pedido, sem nomes, CPF, telefone ou endereço.\n- dado_sensivel: true se o e-mail contiver dado de saúde de pessoa identificável, como diagnóstico, doença, tratamento ou exame; false nos demais casos.\n- justificativa: uma frase que explique a prioridade atribuída.\n\nNão acrescente fatos que o e-mail não contém."
+            },
+            {
+              "type": "text",
+              "role": "user",
+              "content": "=Remetente: {{ $json.nome }} <{{ $json.remetente }}>\nAssunto: {{ $json.assunto }}\n\n{{ $json.corpo }}"
+            }
+          ]
+        },
+        "simplify": true,
+        "options": {
+          "store": false,
+          "reasoning": {
+            "reasoningOptions": {
+              "effort": "low",
+              "summary": "none"
+            }
+          },
+          "textFormat": {
+            "textOptions": {
+              "type": "json_schema",
+              "name": "triagem_ouvidoria",
+              "schema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"tipo\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"RECLAMACAO\",\n        \"DENUNCIA\",\n        \"SOLICITACAO\",\n        \"SUGESTAO\",\n        \"ELOGIO\",\n        \"OUTRO\"\n      ]\n    },\n    \"prioridade\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"URGENTE\",\n        \"NORMAL\",\n        \"INFORMATIVO\"\n      ]\n    },\n    \"unidade\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"REGULACAO\",\n        \"ASSISTENCIA_FARMACEUTICA\",\n        \"VIGILANCIA_SANITARIA\",\n        \"ATENCAO_HOSPITALAR\",\n        \"GESTAO_DE_PESSOAS\",\n        \"OUVIDORIA\"\n      ]\n    },\n    \"resumo\": {\n      \"type\": \"string\"\n    },\n    \"dado_sensivel\": {\n      \"type\": \"boolean\"\n    },\n    \"justificativa\": {\n      \"type\": \"string\"\n    }\n  },\n  \"required\": [\n    \"tipo\",\n    \"prioridade\",\n    \"unidade\",\n    \"resumo\",\n    \"dado_sensivel\",\n    \"justificativa\"\n  ],\n  \"additionalProperties\": false\n}",
+              "strict": true
+            }
+          }
+        }
+      },
+      "credentials": {
+        "openAiApi": {
+          "id": "yrdqwWhCu18WTqwp",
+          "name": "OpenAI do curso"
+        }
+      }
+    },
+    {
+      "id": "45f36f9b-1be6-408e-b029-328093ef603f",
+      "name": "Reunir classificação",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        720,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "da3d6f7d-4803-46c9-a2d9-1ed92686adc1",
+              "name": "mensagem_id",
+              "value": "={{ $('E-mail recebido').item.json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "f3be1793-a59b-48ed-8d14-58eba8f2fdc9",
+              "name": "thread_id",
+              "value": "={{ $('E-mail recebido').item.json.thread_id }}",
+              "type": "string"
+            },
+            {
+              "id": "9b70d97a-90c7-4e4f-8800-778297e29489",
+              "name": "remetente",
+              "value": "={{ $('E-mail recebido').item.json.remetente }}",
+              "type": "string"
+            },
+            {
+              "id": "54a3a09b-75cf-4938-839e-fb5e47cbd136",
+              "name": "assunto",
+              "value": "={{ $('E-mail recebido').item.json.assunto }}",
+              "type": "string"
+            },
+            {
+              "id": "361ed8ca-fccc-4afd-9a33-1bc1a410adb6",
+              "name": "recebido_em",
+              "value": "={{ $('E-mail recebido').item.json.recebido_em }}",
+              "type": "string"
+            },
+            {
+              "id": "64925142-2541-4e49-a933-4619dcfaada0",
+              "name": "protocolo",
+              "value": "=OUV-{{ DateTime.fromISO($('E-mail recebido').item.json.recebido_em).toFormat('yyyyMMdd') }}-{{ $('E-mail recebido').item.json.id.replace(/[^a-zA-Z0-9]/g, '').slice(-6).toUpperCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "50b547e8-a647-4db6-af9b-64a82ec998d6",
+              "name": "tipo",
+              "value": "={{ $json.output[0].content[0].text.tipo }}",
+              "type": "string"
+            },
+            {
+              "id": "e8714646-5c9b-4c25-b995-708537141566",
+              "name": "prioridade",
+              "value": "={{ $json.output[0].content[0].text.prioridade }}",
+              "type": "string"
+            },
+            {
+              "id": "cc5d6836-335a-4b87-9b7e-0aff3f3212b7",
+              "name": "unidade",
+              "value": "={{ $json.output[0].content[0].text.unidade }}",
+              "type": "string"
+            },
+            {
+              "id": "6c32e175-94aa-4ae2-9679-eae346b8752b",
+              "name": "resumo",
+              "value": "={{ $json.output[0].content[0].text.resumo }}",
+              "type": "string"
+            },
+            {
+              "id": "0939b49b-ec9b-44bf-a7d1-33257920bac4",
+              "name": "dado_sensivel",
+              "value": "={{ $json.output[0].content[0].text.dado_sensivel }}",
+              "type": "boolean"
+            },
+            {
+              "id": "1a296dd5-40b0-46fd-9f86-f4773d98fd29",
+              "name": "justificativa",
+              "value": "={{ $json.output[0].content[0].text.justificativa }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "935890cb-0972-4e0d-84c9-cfdbb8a77f3b",
+      "name": "Rotear por prioridade",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        980,
+        0
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "168e72de-c4fc-456b-94c3-2cc40c530dd1",
+                    "leftValue": "={{ $json.prioridade }}",
+                    "rightValue": "URGENTE",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "URGENTE"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "8e27a02a-10da-43ea-b76b-65ad7f603f7d",
+                    "leftValue": "={{ $json.prioridade }}",
+                    "rightValue": "NORMAL",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "NORMAL"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "d94f3ca1-727a-447b-b2ed-9f8c8cdb9091",
+                    "leftValue": "={{ $json.prioridade }}",
+                    "rightValue": "INFORMATIVO",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "INFORMATIVO"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "Revisão manual"
+        }
+      }
+    },
+    {
+      "id": "75d8eddb-8bad-4393-aefd-e53191f851ee",
+      "name": "Resposta urgente",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1260,
+        -300
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fc61b469-30f9-4d10-b5a0-84a92f2f88e1",
+              "name": "resposta_padrao",
+              "value": "=Prezado(a) {{ $('E-mail recebido').item.json.nome }},\n\nA Ouvidoria da SES-MT recebeu sua mensagem e a registrou sob o protocolo {{ $json.protocolo }}. Pela natureza do relato, a manifestação foi encaminhada com prioridade à área responsável, que fará contato pelo meio informado. Em situação de risco imediato, procure a unidade de saúde mais próxima ou ligue 192 (SAMU).\n\nAtenciosamente,\nOuvidoria Setorial da SES-MT",
+              "type": "string"
+            },
+            {
+              "id": "bf0bbf92-52d2-4671-bbae-7c82b9db1379",
+              "name": "prazo_resposta",
+              "value": "1 dia útil",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "ab64df7e-1cf9-45d0-94b0-f3817ec501a9",
+      "name": "Resposta normal",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1260,
+        -100
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1488197-fcec-4821-80f2-2e687647af6b",
+              "name": "resposta_padrao",
+              "value": "=Prezado(a) {{ $('E-mail recebido').item.json.nome }},\n\nA Ouvidoria da SES-MT recebeu sua manifestação e a registrou sob o protocolo {{ $json.protocolo }}. Ela foi encaminhada à área responsável, e a resposta conclusiva será enviada no prazo de até 30 dias, prorrogável uma vez por igual período, conforme a Lei nº 13.460/2017.\n\nAtenciosamente,\nOuvidoria Setorial da SES-MT",
+              "type": "string"
+            },
+            {
+              "id": "c0256b20-6309-42aa-af87-e58c1f475a3e",
+              "name": "prazo_resposta",
+              "value": "30 dias",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "0c1ec9a8-d1cc-42fd-a415-f95598906ba3",
+      "name": "Resposta informativa",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1260,
+        100
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "87b42f91-edeb-4b95-9c2c-07a42eec3250",
+              "name": "resposta_padrao",
+              "value": "=Prezado(a) {{ $('E-mail recebido').item.json.nome }},\n\nA Ouvidoria da SES-MT agradece o contato e registrou sua mensagem sob o protocolo {{ $json.protocolo }}. Quando se tratar de elogio, ele será repassado à equipe mencionada.\n\nAtenciosamente,\nOuvidoria Setorial da SES-MT",
+              "type": "string"
+            },
+            {
+              "id": "67382f53-e200-4ea4-9ea6-496abdebe4da",
+              "name": "prazo_resposta",
+              "value": "sem prazo",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "73439286-f6c6-4930-83ef-6c71e150630a",
+      "name": "Revisão manual",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1260,
+        300
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0e85d8a5-a218-4edc-9d0c-b76fd031e01a",
+              "name": "resposta_padrao",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "0a0247b7-0906-456d-badb-4f014b2dab3a",
+              "name": "prazo_resposta",
+              "value": "a definir",
+              "type": "string"
+            },
+            {
+              "id": "f99fb16d-d525-40a3-8fae-85116ae25368",
+              "name": "prioridade",
+              "value": "REVISAR",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "6b82d1eb-3b8b-41b4-9147-2dc480a5f35a",
+      "name": "Alerta de plantão",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1540,
+        -460
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b5b668e2-5695-49ac-b8bd-1e05967722b0",
+              "name": "alerta",
+              "value": "=Manifestação URGENTE {{ $json.protocolo }} para {{ $json.unidade }}. Consulte o registro restrito.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "a022a2c3-37d5-41f1-b5fb-6d86f6fefbca",
+      "name": "Registrar triagem",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1360,
+        0
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "triagem_ouvidoria"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "protocolo": "={{ $json.protocolo }}",
+            "mensagem_id": "={{ $json.mensagem_id }}",
+            "remetente": "={{ $json.remetente }}",
+            "assunto": "={{ $json.assunto }}",
+            "tipo": "={{ $json.tipo }}",
+            "prioridade": "={{ $json.prioridade }}",
+            "unidade": "={{ $json.unidade }}",
+            "resumo": "={{ $json.resumo }}",
+            "dado_sensivel": "={{ $json.dado_sensivel }}",
+            "resposta_padrao": "={{ $json.resposta_padrao }}",
+            "recebido_em": "={{ $json.recebido_em }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "protocolo",
+              "displayName": "protocolo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "mensagem_id",
+              "displayName": "mensagem_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "remetente",
+              "displayName": "remetente",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "assunto",
+              "displayName": "assunto",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "tipo",
+              "displayName": "tipo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "prioridade",
+              "displayName": "prioridade",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "unidade",
+              "displayName": "unidade",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "resumo",
+              "displayName": "resumo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "dado_sensivel",
+              "displayName": "dado_sensivel",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "resposta_padrao",
+              "displayName": "resposta_padrao",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "recebido_em",
+              "displayName": "recebido_em",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "E-mail recebido": {
+      "main": [
+        [
+          {
+            "node": "Classificar e-mail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classificar e-mail": {
+      "main": [
+        [
+          {
+            "node": "Reunir classificação",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reunir classificação": {
+      "main": [
+        [
+          {
+            "node": "Rotear por prioridade",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rotear por prioridade": {
+      "main": [
+        [
+          {
+            "node": "Resposta urgente",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Alerta de plantão",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Resposta normal",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Resposta informativa",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Revisão manual",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resposta urgente": {
+      "main": [
+        [
+          {
+            "node": "Registrar triagem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resposta normal": {
+      "main": [
+        [
+          {
+            "node": "Registrar triagem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resposta informativa": {
+      "main": [
+        [
+          {
+            "node": "Registrar triagem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Revisão manual": {
+      "main": [
+        [
+          {
+            "node": "Registrar triagem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Início manual": {
+      "main": [
+        [
+          {
+            "node": "E-mail recebido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "saveManualExecutions": true,
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "timezone": "America/Cuiaba",
+    "executionOrder": "v1"
+  },
+  "pinData": null
+}
