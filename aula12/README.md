@@ -9,6 +9,14 @@
 | [0144 — Cargos e remunerações](minutas/PED-2026-0144.md) | 26/10/2026 | No prazo |
 | [0142 — Reformas escolares](minutas/PED-2026-0142.md) | 03/11/2026 | No prazo |
 
+## Roteiro para reproduzir a aula
+
+1. Entre em `aula12` e abra o painel com `python3 ferramentas/interface.py --abrir`. As abas **Com equipe** e **Sem subagentes** permitem revisar os resultados gravados.
+2. Compare o quadro semanal, as quatro minutas e os pareceres. Abra o PED-2026-0144 e confira quais informações foram mantidas e quais foram omitidas na minuta.
+3. Para reproduzir a execução com a credencial configurada, rode `opencode agent list`, `opencode run --pure --command rotina-semanal` e `opencode run --pure --command rotina-semanal-build`.
+4. Compare as sessões com os comandos da seção [Entrega da aula](#entrega-da-aula). Observe a divisão de tarefas, os limites de cada agente e o consumo total das duas configurações.
+5. Encerre a demonstração com a revisão humana das minutas e dos prazos.
+
 ## Abrir no navegador
 
 Na pasta `aula12`, inicie o painel local:
