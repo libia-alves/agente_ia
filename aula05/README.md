@@ -7,6 +7,14 @@ por seis manifestações reais anonimizadas e fixe novamente o gabarito antes de
 
 O laboratório anterior e suas evidências continuam em `aula04/`.
 
+## Roteiro para reproduzir a aula
+
+1. Prepare o ambiente Python 3.12 e rode o comando `testar` da seção [Executar](#executar) para conferir as rotas e a persistência sem API.
+2. Revise as seis manifestações e o gabarito. Configure a credencial em `aula05/.env` e rode `hierarquia` para comparar o gerente por modelo e o agente gerente.
+3. Rode `fluxo` para `incompleta`, `simples` e `complexa`. Abra o `diagrama.html` da rodada e confira o caminho executado.
+4. No cenário complexo, leia a minuta, confira o estado salvo e rode `retomar --pasta CAMINHO` para registrar a decisão humana.
+5. Compare delegações, chamadas e custo nas evidências da hierarquia e do Flow.
+
 ## Executar
 
 Da raiz do repositório, usando o ambiente próprio da aula05:
