@@ -2,6 +2,14 @@
 
 O objetivo é entender **o que um agente lembra entre chamadas**, quanto esse contexto custa e como inspecionar ou excluir informações persistidas. Os exemplos usam Agno, SQLite e um atendimento fictício sobre IPVA.
 
+## Roteiro para reproduzir a aula
+
+1. Instale o ambiente e configure a credencial na seção [Como executar](#como-executar).
+2. Rode `exemplo01.py` e compare o segundo turno nas várias formas de memória.
+3. Rode `exemplo02.py` para medir as cinco configurações com o mesmo roteiro. Abra `resultado_memoria.json` e compare acertos, tokens e tempo.
+4. Rode `exemplo03.py` para conferir o que a exclusão de sessão e a exclusão da memória do usuário removem do SQLite.
+5. Rode `exemplo04.py` para observar a troca de sessão, os efeitos da memória desatualizada e o crescimento do histórico.
+
 ## Exemplos
 
 | Arquivo | O que você observa |
