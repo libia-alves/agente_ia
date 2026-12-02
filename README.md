@@ -33,8 +33,13 @@ Neste módulo, estudamos como:
 | [Aula 06](aula06/README.md) | Atendimento de TI com Agno | Ferramentas de atendimento, revisão humana, privacidade e comparação com LangChain e CrewAI |
 | [Aula 07](aula07/README.md) | Agentes com memória persistente | Histórico, resumo de sessão, custo da memória e exclusão de dados em SQLite |
 | [Aula 08](aula08/README.md) | Fluxos e agente de pesquisa no Langflow | Atendimento, resumo, classificação e pesquisa em fontes da SEFAZ-MT |
+| [Aula 11](aula11/README.md) | OpenCode, skills e MCP | Protocolo, leitura de documentos, comandos e transportes stdio e HTTP |
+| [Aula 12](aula12/README.md) | Equipes e permissões no OpenCode | Assessoria com subagentes, minutas, revisão de privacidade e medição |
+| [Aula 13](aula13/README.md) | Ambiente local de protocolo | Configuração Linux com OpenCode e verificação dos MCPs |
+| [Aula 14](aula14/README.md) | Triagem de e-mails com n8n | Filas, Data tables, teste de falha, Gmail, Google Sheets e OAuth |
+| [Mini LAB n8n](minilab_n8n/README.md) | Cadastro de fornecedores | Consulta de CEP, rotina diária, formulário e API local |
 
-Cada aula possui seu próprio README com a proposta e as instruções de execução.
+Cada aula possui seu próprio README com a proposta e as instruções de execução. Os arquivos versionados seguem a numeração disponível no repositório.
 
 ## Aula 03 — do texto às chamadas de ferramentas
 

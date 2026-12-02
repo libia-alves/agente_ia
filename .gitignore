@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+.venv/
+.venv-*/
+__pycache__/
+*.py[cod]
+client_secret*.json
+recuperar-n8n*.txt
