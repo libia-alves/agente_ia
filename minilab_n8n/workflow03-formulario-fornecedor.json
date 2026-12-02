@@ -1,0 +1,432 @@
+{
+  "name": "Cadastro de fornecedor - formulário",
+  "nodes": [
+    {
+      "id": "ba9917ce-b789-47d1-aadf-b75a58b821a5",
+      "name": "Formulário de cadastro",
+      "webhookId": "e5c50b38-5690-47da-9c40-94f384936938",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.4,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "formTitle": "Pedido de cadastro de fornecedor",
+        "formDescription": "Superintendência de Protocolo - SEFAZ-MT (exemplo hipotético)",
+        "formFields": {
+          "values": [
+            {
+              "fieldName": "razao_social",
+              "fieldLabel": "Razão social",
+              "fieldType": "text",
+              "requiredField": true
+            },
+            {
+              "fieldName": "cnpj",
+              "fieldLabel": "CNPJ",
+              "fieldType": "text",
+              "requiredField": true
+            },
+            {
+              "fieldName": "representante",
+              "fieldLabel": "Nome do representante",
+              "fieldType": "text",
+              "requiredField": true
+            },
+            {
+              "fieldName": "email",
+              "fieldLabel": "E-mail para contato",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldName": "cep",
+              "fieldLabel": "CEP da sede",
+              "fieldType": "text",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "path": "cadastro-fornecedor"
+        }
+      }
+    },
+    {
+      "id": "eb42f149-9e27-4cb1-8768-cb4d8472f5fa",
+      "name": "Dados do pedido",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a8bd6715-f63e-4aef-a5b3-539e62911360",
+              "name": "protocolo",
+              "value": "=PED-{{ $now.setZone('America/Cuiaba').toFormat('yyyy') }}-{{ $execution.id.padStart(4, '0') }}",
+              "type": "string"
+            },
+            {
+              "id": "cec88898-dfb1-4033-9a28-36856870913a",
+              "name": "razao_social",
+              "value": "={{ $json.razao_social }}",
+              "type": "string"
+            },
+            {
+              "id": "7b19566d-29c5-4b10-9d5a-32e884698108",
+              "name": "cnpj",
+              "value": "={{ $json.cnpj }}",
+              "type": "string"
+            },
+            {
+              "id": "5fca4b95-7d11-4147-a8c1-3249db23cb6b",
+              "name": "representante",
+              "value": "={{ $json.representante }}",
+              "type": "string"
+            },
+            {
+              "id": "89ed2b2b-7255-43e3-94e4-c3fbb3cfc5c1",
+              "name": "email",
+              "value": "={{ $json.email }}",
+              "type": "string"
+            },
+            {
+              "id": "8e4bff61-79f4-4964-80c7-483a87b819e8",
+              "name": "cep",
+              "value": "={{ $json.cep }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "44264fb2-7b03-4d39-853c-8d14f5f98dd8",
+      "name": "Consultar CEP",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "url": "=https://brasilapi.com.br/api/cep/v2/{{ $json.cep.replace(/\\D/g, '') }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "0ae833d4-31bc-4c2c-818e-c2806fd62e40",
+      "name": "Endereço em MT?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "04356f5d-ca17-49df-b942-bc02529f9003",
+              "leftValue": "={{ $json.state }}",
+              "rightValue": "MT",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "d341d42c-c9c9-439b-87f4-6f2936e8f19b",
+      "name": "Apto para cadastro",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        900,
+        -100
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ab71e3f0-6767-4f58-b4fe-373a4389ea58",
+              "name": "protocolo",
+              "value": "={{ $('Dados do pedido').item.json.protocolo }}",
+              "type": "string"
+            },
+            {
+              "id": "4a8239eb-ec9a-49c5-94b4-d4dbb70d05d7",
+              "name": "razao_social",
+              "value": "={{ $('Dados do pedido').item.json.razao_social }}",
+              "type": "string"
+            },
+            {
+              "id": "125661cb-b0de-435e-8508-560ff77bba5c",
+              "name": "cnpj",
+              "value": "={{ $('Dados do pedido').item.json.cnpj }}",
+              "type": "string"
+            },
+            {
+              "id": "2c2d2b79-459b-42bf-84ed-19a6a974a32b",
+              "name": "email",
+              "value": "={{ $('Dados do pedido').item.json.email }}",
+              "type": "string"
+            },
+            {
+              "id": "eccdbfdd-189e-4e7e-bd44-1874480b7b8f",
+              "name": "cep",
+              "value": "={{ $('Dados do pedido').item.json.cep }}",
+              "type": "string"
+            },
+            {
+              "id": "befc3cc6-6b99-48f7-8ab0-9bd593254c3d",
+              "name": "municipio",
+              "value": "={{ $json.city }}",
+              "type": "string"
+            },
+            {
+              "id": "ec41943c-62da-44f2-8745-221aa5cd424a",
+              "name": "uf",
+              "value": "={{ $json.state }}",
+              "type": "string"
+            },
+            {
+              "id": "596d641f-d1dc-44d0-a5be-3be31d736161",
+              "name": "logradouro",
+              "value": "={{ $json.street }}",
+              "type": "string"
+            },
+            {
+              "id": "2188ffda-906d-4b55-95d8-e23c8943f2c0",
+              "name": "situacao",
+              "value": "APTO",
+              "type": "string"
+            },
+            {
+              "id": "216ea99c-e6f9-4f2b-a2b9-497331e29fd7",
+              "name": "mensagem",
+              "value": "=Prezado(a) {{ $('Dados do pedido').item.json.representante }}, o endereço informado no pedido {{ $('Dados do pedido').item.json.protocolo }} ({{ $json.street }}, {{ $json.city }}/{{ $json.state }}) foi confirmado pela consulta ao CEP. O cadastro da {{ $('Dados do pedido').item.json.razao_social }} segue para a análise documental.",
+              "type": "string"
+            },
+            {
+              "id": "13e2920f-0cc5-4845-bdbf-7aa51a3cb3cb",
+              "name": "consultado_em",
+              "value": "={{ $now.setZone('America/Cuiaba').toFormat('dd/MM/yyyy HH:mm') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "cd58de2d-f635-4f27-85ec-4846867036f4",
+      "name": "Conferência manual",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        900,
+        100
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8184cddd-eec3-4df0-a7f2-abe395489a14",
+              "name": "protocolo",
+              "value": "={{ $('Dados do pedido').item.json.protocolo }}",
+              "type": "string"
+            },
+            {
+              "id": "f3e5dba8-a572-4296-acf9-a7d71d196fc2",
+              "name": "razao_social",
+              "value": "={{ $('Dados do pedido').item.json.razao_social }}",
+              "type": "string"
+            },
+            {
+              "id": "b0b4b1f3-71c3-4f8c-9569-e13b9a1cf56a",
+              "name": "cnpj",
+              "value": "={{ $('Dados do pedido').item.json.cnpj }}",
+              "type": "string"
+            },
+            {
+              "id": "30c6759e-2ffb-4850-ab63-9a2fd0837f8c",
+              "name": "email",
+              "value": "={{ $('Dados do pedido').item.json.email }}",
+              "type": "string"
+            },
+            {
+              "id": "9f27c0d8-06e7-4326-8d2e-c9cc1ae67002",
+              "name": "cep",
+              "value": "={{ $('Dados do pedido').item.json.cep }}",
+              "type": "string"
+            },
+            {
+              "id": "6defcea8-401e-4162-be59-1a68eb57fb92",
+              "name": "municipio",
+              "value": "={{ $json.city }}",
+              "type": "string"
+            },
+            {
+              "id": "42db69df-8239-4f9e-b5a1-0bd16276fbf6",
+              "name": "uf",
+              "value": "={{ $json.state }}",
+              "type": "string"
+            },
+            {
+              "id": "98c71ad1-3955-4d7a-866c-59e45841d3cb",
+              "name": "logradouro",
+              "value": "={{ $json.street }}",
+              "type": "string"
+            },
+            {
+              "id": "f44bbbc9-2aca-430b-83c4-1a7f8900d04f",
+              "name": "situacao",
+              "value": "CONFERENCIA MANUAL",
+              "type": "string"
+            },
+            {
+              "id": "af390476-0d74-48ae-b30c-2567e22b85e8",
+              "name": "mensagem",
+              "value": "=Prezado(a) {{ $('Dados do pedido').item.json.representante }}, o CEP informado no pedido {{ $('Dados do pedido').item.json.protocolo }} corresponde a {{ $json.city }}/{{ $json.state }}. Para empresas sediadas fora de Mato Grosso, encaminhe o comprovante de endereço da sede para conferência manual.",
+              "type": "string"
+            },
+            {
+              "id": "59e214f6-d633-4429-b8b9-ec950fb84c31",
+              "name": "consultado_em",
+              "value": "={{ $now.setZone('America/Cuiaba').toFormat('dd/MM/yyyy HH:mm') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "c870d27e-7937-4c22-b802-85a995f71c03",
+      "name": "Registrar pedido",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1140,
+        0
+      ],
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "cadastro_fornecedores"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Dados do pedido": {
+      "main": [
+        [
+          {
+            "node": "Consultar CEP",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar CEP": {
+      "main": [
+        [
+          {
+            "node": "Endereço em MT?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Endereço em MT?": {
+      "main": [
+        [
+          {
+            "node": "Apto para cadastro",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Conferência manual",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apto para cadastro": {
+      "main": [
+        [
+          {
+            "node": "Registrar pedido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferência manual": {
+      "main": [
+        [
+          {
+            "node": "Registrar pedido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Formulário de cadastro": {
+      "main": [
+        [
+          {
+            "node": "Dados do pedido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "timezone": "America/Cuiaba",
+    "executionOrder": "v1"
+  },
+  "active": false
+}

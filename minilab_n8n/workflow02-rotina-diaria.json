@@ -1,0 +1,464 @@
+{
+  "name": "Cadastro de fornecedores - rotina diária",
+  "nodes": [
+    {
+      "id": "82409689-caf6-45de-a525-421b1d482ec7",
+      "name": "Todo dia às 8h",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 8,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "e9f28a8f-2924-4f9c-918f-7f7d034204b0",
+      "name": "Pedidos do dia",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// Lista dos pedidos recebidos no dia (dados hipotéticos).\n// Em uso real, a lista viria do formulário, de uma planilha ou de uma Data table.\nconst pedidos = [\n  {\n    \"protocolo\": \"PED-2026-0413\",\n    \"razao_social\": \"Gráfica Chapada Serviços Gráficos Ltda.\",\n    \"cnpj\": \"51.864.027/0001-66\",\n    \"representante\": \"Rogério Lima Bastos\",\n    \"email\": \"comercial@graficachapada.exemplo.com.br\",\n    \"cep\": \"78700-100\"\n  },\n  {\n    \"protocolo\": \"PED-2026-0414\",\n    \"razao_social\": \"Nortão Informática e Suprimentos Ltda.\",\n    \"cnpj\": \"33.609.214/0001-12\",\n    \"representante\": \"Fernanda Costa Rehder\",\n    \"email\": \"vendas@nortaoinfo.exemplo.com.br\",\n    \"cep\": \"78550-200\"\n  },\n  {\n    \"protocolo\": \"PED-2026-0415\",\n    \"razao_social\": \"Acre Mobiliário Corporativo Ltda.\",\n    \"cnpj\": \"60.471.835/0001-54\",\n    \"representante\": \"Joaquim Nery Furtado\",\n    \"email\": \"licitacoes@acremobiliario.exemplo.com.br\",\n    \"cep\": \"69900-100\"\n  },\n  {\n    \"protocolo\": \"PED-2026-0416\",\n    \"razao_social\": \"Limpa Bem Serviços de Conservação Ltda.\",\n    \"cnpj\": \"28.195.746/0001-10\",\n    \"representante\": \"Sueli Prado Antunes\",\n    \"email\": \"contato@limpabem.exemplo.com.br\",\n    \"cep\": \"78890-000\"\n  },\n  {\n    \"protocolo\": \"PED-2026-0417\",\n    \"razao_social\": \"Cerrado Alimentos e Refeições Ltda.\",\n    \"cnpj\": \"73.920.461/0001-59\",\n    \"representante\": \"Paulo Henrique Arruda\",\n    \"email\": \"atendimento@cerradoalimentos.exemplo.com.br\",\n    \"cep\": \"78110-000\"\n  }\n];\n\nreturn pedidos.map(pedido => ({ json: pedido }));\n"
+      }
+    },
+    {
+      "id": "bac591cc-f65c-4aca-b137-af08239da94e",
+      "name": "Consultar CEP",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "url": "=https://brasilapi.com.br/api/cep/v2/{{ $json.cep.replace(/\\D/g, '') }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "4ceba7e8-ca27-47f3-a41d-95195d9ae40f",
+      "name": "Endereço em MT?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        680,
+        -80
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "6ce5f3ca-cf26-4528-b77c-3ffdd214a2b5",
+              "leftValue": "={{ $json.state }}",
+              "rightValue": "MT",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "54a3257c-9a9f-4dcc-8adf-a8a858bb8129",
+      "name": "Apto para cadastro",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        920,
+        -180
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "15cac11e-a730-428b-9475-a8f03ae2ac8f",
+              "name": "protocolo",
+              "value": "={{ $('Pedidos do dia').item.json.protocolo }}",
+              "type": "string"
+            },
+            {
+              "id": "8adf04b9-6495-4178-bd8a-cbbfbbb9965e",
+              "name": "razao_social",
+              "value": "={{ $('Pedidos do dia').item.json.razao_social }}",
+              "type": "string"
+            },
+            {
+              "id": "f238881a-f0eb-4fd2-8a96-cf036921ef95",
+              "name": "cnpj",
+              "value": "={{ $('Pedidos do dia').item.json.cnpj }}",
+              "type": "string"
+            },
+            {
+              "id": "09e9678e-165e-4c72-8181-98b9f2c4afdb",
+              "name": "email",
+              "value": "={{ $('Pedidos do dia').item.json.email }}",
+              "type": "string"
+            },
+            {
+              "id": "f61311fa-37cd-49fb-a639-9bbab129d640",
+              "name": "cep",
+              "value": "={{ $('Pedidos do dia').item.json.cep }}",
+              "type": "string"
+            },
+            {
+              "id": "f4753b40-2c8d-4e40-b4c5-5aa382f2cefd",
+              "name": "municipio",
+              "value": "={{ $json.city }}",
+              "type": "string"
+            },
+            {
+              "id": "bc1b8c66-c9d7-4c55-9efd-52e62e1cfb5b",
+              "name": "uf",
+              "value": "={{ $json.state }}",
+              "type": "string"
+            },
+            {
+              "id": "eab64e55-93fd-4214-b848-f01dae64657a",
+              "name": "logradouro",
+              "value": "={{ $json.street }}",
+              "type": "string"
+            },
+            {
+              "id": "e1a84879-fa36-43d1-9029-0ac18057c7a5",
+              "name": "situacao",
+              "value": "APTO",
+              "type": "string"
+            },
+            {
+              "id": "f7908a7c-5c87-4440-87f9-e51b1a29ea9a",
+              "name": "mensagem",
+              "value": "=Prezado(a) {{ $('Pedidos do dia').item.json.representante }}, o endereço informado no pedido {{ $('Pedidos do dia').item.json.protocolo }} ({{ $json.street }}, {{ $json.city }}/{{ $json.state }}) foi confirmado pela consulta ao CEP. O cadastro da {{ $('Pedidos do dia').item.json.razao_social }} segue para a análise documental.",
+              "type": "string"
+            },
+            {
+              "id": "52c94a2b-a60e-4315-930b-548f3e3689f1",
+              "name": "consultado_em",
+              "value": "={{ $now.setZone('America/Cuiaba').toFormat('dd/MM/yyyy HH:mm') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "e5882bde-350e-4cc0-9f7e-ff451a70811a",
+      "name": "Conferência manual",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        920,
+        0
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e067e2b4-916a-41c2-aa4c-8c71212363c1",
+              "name": "protocolo",
+              "value": "={{ $('Pedidos do dia').item.json.protocolo }}",
+              "type": "string"
+            },
+            {
+              "id": "07489f0e-c518-499a-9e08-6e0a077168c3",
+              "name": "razao_social",
+              "value": "={{ $('Pedidos do dia').item.json.razao_social }}",
+              "type": "string"
+            },
+            {
+              "id": "5b703339-d58e-426c-bfbd-b64cc32544dd",
+              "name": "cnpj",
+              "value": "={{ $('Pedidos do dia').item.json.cnpj }}",
+              "type": "string"
+            },
+            {
+              "id": "118411a6-11e3-4f1c-a710-45af6560d37d",
+              "name": "email",
+              "value": "={{ $('Pedidos do dia').item.json.email }}",
+              "type": "string"
+            },
+            {
+              "id": "c0bf0773-c387-46a8-87c7-b7738c186139",
+              "name": "cep",
+              "value": "={{ $('Pedidos do dia').item.json.cep }}",
+              "type": "string"
+            },
+            {
+              "id": "e1ad4dc1-0493-4859-ae74-89ab93c225e4",
+              "name": "municipio",
+              "value": "={{ $json.city }}",
+              "type": "string"
+            },
+            {
+              "id": "62ca3bf8-cb3d-44ad-99d0-a53da4d341fc",
+              "name": "uf",
+              "value": "={{ $json.state }}",
+              "type": "string"
+            },
+            {
+              "id": "097e5d16-f6a8-42d2-b969-7c52ef61ea09",
+              "name": "logradouro",
+              "value": "={{ $json.street }}",
+              "type": "string"
+            },
+            {
+              "id": "8fca4e91-f9ba-47cb-9078-b290cedd5389",
+              "name": "situacao",
+              "value": "CONFERENCIA MANUAL",
+              "type": "string"
+            },
+            {
+              "id": "f7808b0f-df9e-4e0d-9f5e-12c2a2033a59",
+              "name": "mensagem",
+              "value": "=Prezado(a) {{ $('Pedidos do dia').item.json.representante }}, o CEP informado no pedido {{ $('Pedidos do dia').item.json.protocolo }} corresponde a {{ $json.city }}/{{ $json.state }}. Para empresas sediadas fora de Mato Grosso, encaminhe o comprovante de endereço da sede para conferência manual.",
+              "type": "string"
+            },
+            {
+              "id": "3c193601-1835-40ac-a69e-d0d037c6b718",
+              "name": "consultado_em",
+              "value": "={{ $now.setZone('America/Cuiaba').toFormat('dd/MM/yyyy HH:mm') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "4175f2d2-ff3f-40ae-a79a-bf91b5728e0b",
+      "name": "CEP não localizado",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        920,
+        180
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ec65e37d-7eb7-411d-adf9-f60a439ae2da",
+              "name": "protocolo",
+              "value": "={{ $('Pedidos do dia').item.json.protocolo }}",
+              "type": "string"
+            },
+            {
+              "id": "ff79e907-8ddf-4237-8ef8-32266240f065",
+              "name": "razao_social",
+              "value": "={{ $('Pedidos do dia').item.json.razao_social }}",
+              "type": "string"
+            },
+            {
+              "id": "2fe02511-0567-410a-a488-b0ddeb4c1aff",
+              "name": "cnpj",
+              "value": "={{ $('Pedidos do dia').item.json.cnpj }}",
+              "type": "string"
+            },
+            {
+              "id": "500cdd78-928d-4751-941d-4728a01ed97b",
+              "name": "email",
+              "value": "={{ $('Pedidos do dia').item.json.email }}",
+              "type": "string"
+            },
+            {
+              "id": "a5505c6e-8b35-4798-8d8e-0956ac836ac8",
+              "name": "cep",
+              "value": "={{ $('Pedidos do dia').item.json.cep }}",
+              "type": "string"
+            },
+            {
+              "id": "c6804be6-fba2-4aad-909b-30cfcef4d827",
+              "name": "municipio",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "373530c2-a9a8-42f9-a579-3d8219f28d5a",
+              "name": "uf",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "b2df907e-7584-408f-91ca-0aa2468a1878",
+              "name": "logradouro",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "05aada29-3e03-471a-a0c5-10da9a50dbeb",
+              "name": "situacao",
+              "value": "CEP NAO LOCALIZADO",
+              "type": "string"
+            },
+            {
+              "id": "abf0b8e9-82a4-44c1-90dc-9262cba8226e",
+              "name": "mensagem",
+              "value": "=Prezado(a) {{ $('Pedidos do dia').item.json.representante }}, o CEP {{ $('Pedidos do dia').item.json.cep }} informado no pedido {{ $('Pedidos do dia').item.json.protocolo }} não foi localizado. Confira o número e reenvie o pedido com o CEP correto.",
+              "type": "string"
+            },
+            {
+              "id": "3830306d-99fc-4e7a-acbe-536ef6335ef5",
+              "name": "consultado_em",
+              "value": "={{ $now.setZone('America/Cuiaba').toFormat('dd/MM/yyyy HH:mm') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "8fdf37db-2efc-4d6a-9969-3c75d42a21d6",
+      "name": "Registrar pedido",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1160,
+        0
+      ],
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "cadastro_fornecedores"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Todo dia às 8h": {
+      "main": [
+        [
+          {
+            "node": "Pedidos do dia",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedidos do dia": {
+      "main": [
+        [
+          {
+            "node": "Consultar CEP",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar CEP": {
+      "main": [
+        [
+          {
+            "node": "Endereço em MT?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "CEP não localizado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Endereço em MT?": {
+      "main": [
+        [
+          {
+            "node": "Apto para cadastro",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Conferência manual",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apto para cadastro": {
+      "main": [
+        [
+          {
+            "node": "Registrar pedido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferência manual": {
+      "main": [
+        [
+          {
+            "node": "Registrar pedido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CEP não localizado": {
+      "main": [
+        [
+          {
+            "node": "Registrar pedido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "timezone": "America/Cuiaba",
+    "executionOrder": "v1"
+  },
+  "active": false
+}
