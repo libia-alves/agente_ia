@@ -1,5 +1,13 @@
 # Aula 08 · Fluxos e agente de pesquisa com Langflow
 
+## Roteiro para reproduzir a aula
+
+1. Instale e abra o Langflow conforme [Instalar e configurar](#1-instalar-e-configurar). Configure a chave OpenAI para os nós de modelo.
+2. Importe os quatro JSONs de `setor-ti-sefaz-mt/`. Teste atendimento, resumo e classificação com as entradas de `casos.json`.
+3. Abra o agente de pesquisa. No **Playground**, envie as duas perguntas do roteiro e confira os domínios citados. Em **Traces → Flow Activity**, veja as chamadas às ferramentas, a latência e os tokens.
+4. Crie uma chave do Langflow e execute o [cliente de API](cliente_api.py) conforme a seção de exportação. Compare o classificador no Playground e na API.
+5. Use os [resultados registrados](resultados/RELATORIO.md) para revisar a qualidade e as regras de governança.
+
 ## Abrir o fluxo de pesquisa
 
 **Pesquisa institucional — TI SEFAZ-MT** é um fluxo do Langflow. No editor, o bloco **Agent** é o componente que usa o modelo e chama as ferramentas **Web Search** e **URL**. O **Playground** é a interface para testar o comportamento desse fluxo.
