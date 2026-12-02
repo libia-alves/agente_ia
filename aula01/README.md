@@ -6,6 +6,14 @@ O script fornecido foi preservado, sem alterações, em `calcular_tabelas_origin
 
 Os processos, volumes, prazos e parâmetros personalizados são **exemplos hipotéticos**. Os preços e nomes de modelos da referência são reproduzidos do script didático fornecido, sem validação como cotações comerciais atuais. As seções sobre quadrantes e modos de falha ainda precisam ser conferidas com o material da aula. Há uma diferença de numeração: o cabeçalho do script chama a aritmética de Seção 5; o enunciado, de Seção 6.
 
+## Roteiro para reproduzir a aula
+
+1. Identifique três processos do setor. Para cada um, anote etapas, volume mensal, ferramentas, riscos e quem verifica a saída.
+2. Execute `python3 calcular_tabelas.py` dentro de `aula01` para conferir os cálculos com os exemplos incluídos.
+3. Copie `processos.json` para `meus_processos.json`, preencha os três processos e execute `python3 calcular_tabelas.py --config meus_processos.json --saida minha_entrega`.
+4. Compare os custos em `minha_entrega/tabelas.csv` e escreva no parecer qual processo merece um piloto, qual deve ser recusado e qual exige mais controle.
+5. Confira as fórmulas e a geração dos arquivos com `python3 -m unittest discover -s tests -v`.
+
 ## Executar
 
 Todos os arquivos do Mini LAB estão em `aula01`. A partir da raiz do projeto, entre nessa pasta:
