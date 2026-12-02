@@ -5,6 +5,13 @@ Não são registros do órgão. O manual é uma proposta didática e os prazos n
 compromissos de atendimento. Os exemplos originais `exemplo01.py` a `exemplo05.py`
 e `revisor_esqueleto.py` foram preservados como material de consulta.
 
+## Roteiro para reproduzir a aula
+
+1. Prepare o ambiente com os comandos da seção [Começar](#começar) e confira as cinco perguntas frequentes e as funções de atendimento.
+2. Na raiz do repositório, rode `python3 aula06/atendimento.py` e `aula06/.venv/bin/python -m unittest discover -s aula06/tests -v` para verificar o comportamento local.
+3. Configure a credencial e rode `aula06/.venv/bin/python aula06/minilab.py tudo`. Compare as respostas, ferramentas, custo e tempo de Agno, LangChain e CrewAI.
+4. Use `aula06/.venv/bin/python aula06/testar_formulario.py` para verificar o revisor e o tratamento de dados pessoais. Confira os registros em `resultados/` e leia o [relatório](RELATORIO.md).
+
 ## Começar
 
 A partir da raiz do projeto:
